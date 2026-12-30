@@ -6,20 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('transfers', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+            $table->uuid('id')->primary();
+            $table->foreignUuid('from_entity_id')->constrained('entities')->cascadeOnDelete();
+            $table->foreignUuid('to_entity_id')->constrained('entities')->cascadeOnDelete();
+            $table->decimal('amount', 14, 2);
+            $table->date('txn_date');
+            $table->text('note')->nullable();
+            $table->softDeletes();
+            $table->timestamp('updated_at')->nullable();
+            $table->foreignId('updated_by_device_id')->nullable()->constrained('devices')->nullOnDelete();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('transfers');

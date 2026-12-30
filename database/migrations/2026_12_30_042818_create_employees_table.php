@@ -6,20 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('employees', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+            $table->uuid('id')->primary();
+            $table->foreignUuid('entity_id')->constrained('entities')->cascadeOnDelete();
+            $table->string('name');
+            $table->boolean('is_active')->default(true);
+            $table->softDeletes();
+            $table->timestamp('updated_at')->nullable();
+            $table->foreignId('updated_by_device_id')->nullable()->constrained('devices')->nullOnDelete();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('employees');

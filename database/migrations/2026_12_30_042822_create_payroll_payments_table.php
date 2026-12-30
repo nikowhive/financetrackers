@@ -6,20 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('payroll_payments', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+            $table->uuid('id')->primary();
+            $table->foreignUuid('payroll_run_id')->constrained('payroll_runs')->cascadeOnDelete();
+            $table->foreignUuid('employee_id')->constrained('employees')->cascadeOnDelete();
+            $table->decimal('amount', 14, 2);
+            $table->date('paid_date');
+            $table->softDeletes();
+            $table->timestamp('updated_at')->nullable();
+            $table->foreignId('updated_by_device_id')->nullable()->constrained('devices')->nullOnDelete();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('payroll_payments');
