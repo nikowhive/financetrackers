@@ -48,8 +48,7 @@ jobs:
             -p ${{ secrets.SSH_PORT }} \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
             "cd /home/api/domains/financetracker.walkershive.com/public_html &&
-             mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions storage/framework/views storage/logs &&
-             chmod -R g+rwX bootstrap/cache storage"
+             mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions storage/framework/views storage/logs"
 
       - name: Install Laravel Dependencies
         env:
