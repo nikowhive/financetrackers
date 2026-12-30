@@ -23,7 +23,7 @@ jobs:
         env:
           SSHPASS: ${{ secrets.SSH_PASSWORD }}
         run: |
-          sshpass -e rsync -avz --delete \
+          sshpass -e rsync -rlvz --delete \
             --exclude='.git/' \
             --exclude='.github/' \
             --exclude='.env' \
