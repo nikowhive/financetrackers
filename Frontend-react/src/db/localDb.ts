@@ -8,6 +8,7 @@ import {
 import type { OutboxItem } from '../shared/outbox';
 
 export interface LocalDbSnapshot {
+  ready: boolean;
   deviceId: string | null;
   cursor: string | null;
   activeEntityId: string;
@@ -26,6 +27,7 @@ function emptyData(): DatasetSnapshot {
 
 function initialState(): LocalDbSnapshot {
   return {
+    ready: true,
     deviceId: null,
     cursor: null,
     activeEntityId: 'all',

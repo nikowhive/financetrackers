@@ -3,7 +3,7 @@ import express, { type Request, type Response } from 'express';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
 
-const LARAVEL_API_URL = process.env.LARAVEL_API_URL || 'http://localhost:8000';
+const LARAVEL_API_URL = process.env.LARAVEL_API_URL || 'https://financetracker.walkershive.com';
 
 async function startServer() {
   const app = express();
