@@ -55,6 +55,44 @@ class AuthController extends Controller
     }
 
     /**
+     * Register a new user and issue a Sanctum token bound to the given device.
+     *
+     * Entity/workspace creation is handled client-side via the `/sync`
+     * protocol's `entities` upsert op, so registration only creates the User.
+     */
+    public function register(Request $request): JsonResponse
+    {
+        $credentials = $request->validate([
+            'name' => ['required', 'string'],
+            'email' => ['nullable', 'string', 'required_without:phone', 'unique:users,email'],
+            'phone' => ['nullable', 'string', 'required_without:email', 'unique:users,phone'],
+            'password' => ['required', 'string', 'min:8'],
+            'device_id' => ['required', 'string'],
+        ]);
+
+        $user = User::create([
+            'name' => $credentials['name'],
+            'email' => $credentials['email'] ?? null,
+            'phone' => $credentials['phone'] ?? null,
+            'password' => Hash::make($credentials['password']),
+        ]);
+
+        $device = $user->devices()->firstOrCreate(
+            ['device_name' => $credentials['device_id']],
+        );
+
+        $device->forceFill(['last_synced_at' => now()])->save();
+
+        $token = $user->createToken("device:{$device->id}");
+
+        return response()->json([
+            'token' => $token->plainTextToken,
+            'user' => $user->only(['id', 'name', 'email', 'phone']),
+            'device_id' => $device->id,
+        ], 201);
+    }
+
+    /**
      * Revoke the current access token.
      */
     public function logout(Request $request): JsonResponse
