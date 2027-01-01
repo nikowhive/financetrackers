@@ -5,7 +5,6 @@ namespace Database\Factories;
 use App\Models\Category;
 use App\Models\Entity;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Carbon;
 
 /**
  * @extends Factory<Category>
@@ -21,10 +20,10 @@ class CategoryFactory extends Factory
     {
         return [
             'entity_id' => Entity::factory(),
+            'parent_id' => null,
             'name' => $this->faker->word(),
-            'direction' => $this->faker->randomElement(['in', 'out', 'both']),
-            'updated_at' => Carbon::now(),
-            'updated_by_device_id' => null,
+            'type' => $this->faker->randomElement(['income', 'expense']),
+            'is_active' => true,
         ];
     }
 }

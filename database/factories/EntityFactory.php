@@ -3,9 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Entity;
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
 /**
  * @extends Factory<Entity>
@@ -19,12 +18,14 @@ class EntityFactory extends Factory
      */
     public function definition(): array
     {
+        $name = $this->faker->unique()->company();
+
         return [
-            'name' => $this->faker->company(),
-            'owner_user_id' => User::factory(),
+            'name' => $name,
+            'slug' => Str::slug($name).'-'.$this->faker->unique()->numberBetween(1000, 9999),
+            'type' => $this->faker->randomElement(['personal', 'business']),
+            'currency' => 'NPR',
             'is_active' => true,
-            'updated_at' => Carbon::now(),
-            'updated_by_device_id' => null,
         ];
     }
 }

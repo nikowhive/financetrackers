@@ -6,9 +6,7 @@ use App\Models\Account;
 use App\Models\Category;
 use App\Models\Entity;
 use App\Models\Transaction;
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Carbon;
 
 /**
  * @extends Factory<Transaction>
@@ -23,17 +21,15 @@ class TransactionFactory extends Factory
     public function definition(): array
     {
         return [
-            'entity_id' => Entity::factory(),
             'account_id' => Account::factory(),
+            'entity_id' => Entity::factory(),
             'category_id' => Category::factory(),
-            'direction' => $this->faker->randomElement(['in', 'out']),
+            'type' => $this->faker->randomElement(['income', 'expense']),
             'amount' => $this->faker->randomFloat(2, 1, 10000),
-            'txn_date' => $this->faker->date(),
-            'note' => $this->faker->optional()->sentence(),
-            'employee_id' => null,
-            'created_by_user_id' => User::factory(),
-            'updated_at' => Carbon::now(),
-            'updated_by_device_id' => null,
+            'transfer_group_id' => null,
+            'transaction_date' => $this->faker->date(),
+            'description' => $this->faker->optional()->sentence(),
+            'reference_no' => $this->faker->optional()->bothify('REF-####'),
         ];
     }
 }

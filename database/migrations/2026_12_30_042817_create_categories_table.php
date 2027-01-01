@@ -9,13 +9,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('categories', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('entity_id')->constrained('entities')->cascadeOnDelete();
+            $table->id();
+            $table->foreignId('entity_id')->nullable()->constrained('entities')->cascadeOnDelete();
+            $table->foreignId('parent_id')->nullable()->constrained('categories')->cascadeOnDelete();
             $table->string('name');
-            $table->enum('direction', ['in', 'out', 'both']);
-            $table->softDeletes();
-            $table->timestamp('updated_at')->nullable();
-            $table->foreignId('updated_by_device_id')->nullable()->constrained('devices')->nullOnDelete();
+            $table->enum('type', ['income', 'expense']);
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
         });
     }
 

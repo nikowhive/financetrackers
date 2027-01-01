@@ -2,26 +2,40 @@
 
 namespace App\Models;
 
-use App\Models\Concerns\Syncable;
 use Database\Factories\AccountFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['entity_id', 'name', 'type', 'updated_by_device_id'])]
 class Account extends Model
 {
     /** @use HasFactory<AccountFactory> */
-    use HasFactory, Syncable;
+    use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'type',
+        'account_number',
+        'owner_entity_id',
+        'opening_balance',
+        'is_active',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'opening_balance' => 'decimal:2',
+            'is_active' => 'boolean',
+        ];
+    }
 
     /**
      * @return BelongsTo<Entity, $this>
      */
-    public function entity(): BelongsTo
+    public function ownerEntity(): BelongsTo
     {
-        return $this->belongsTo(Entity::class);
+        return $this->belongsTo(Entity::class, 'owner_entity_id');
     }
 
     /**
@@ -32,13 +46,16 @@ class Account extends Model
         return $this->hasMany(Transaction::class);
     }
 
-    /**
-     * @return array<string, string>
-     */
-    protected function casts(): array
+    public function currentBalance(): string
     {
-        return [
-            'updated_at' => 'datetime',
-        ];
+        $inflow = $this->transactions()
+            ->whereIn('type', ['income', 'transfer_in'])
+            ->sum('amount');
+
+        $outflow = $this->transactions()
+            ->whereIn('type', ['expense', 'transfer_out'])
+            ->sum('amount');
+
+        return bcadd(bcadd((string) $this->opening_balance, (string) $inflow, 2), bcmul((string) $outflow, '-1', 2), 2);
     }
 }

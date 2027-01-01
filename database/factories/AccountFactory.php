@@ -5,7 +5,6 @@ namespace Database\Factories;
 use App\Models\Account;
 use App\Models\Entity;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Carbon;
 
 /**
  * @extends Factory<Account>
@@ -20,11 +19,12 @@ class AccountFactory extends Factory
     public function definition(): array
     {
         return [
-            'entity_id' => Entity::factory(),
             'name' => $this->faker->words(2, true),
-            'type' => $this->faker->randomElement(['bank', 'wallet', 'cash']),
-            'updated_at' => Carbon::now(),
-            'updated_by_device_id' => null,
+            'type' => $this->faker->randomElement(['bank', 'wallet', 'cash', 'card']),
+            'account_number' => $this->faker->optional()->bankAccountNumber(),
+            'owner_entity_id' => Entity::factory(),
+            'opening_balance' => $this->faker->randomFloat(2, 0, 10000),
+            'is_active' => true,
         ];
     }
 }

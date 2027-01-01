@@ -1,0 +1,6 @@
+{
+  "name": "Artha",
+  "description": "Mobile-first multi-business and personal finance tracker with NPR accounting, cross-entity transfers, and automatic settlement tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

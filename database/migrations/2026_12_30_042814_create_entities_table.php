@@ -9,13 +9,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('entities', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->id();
             $table->string('name');
-            $table->foreignId('owner_user_id')->constrained('users')->cascadeOnDelete();
+            $table->string('slug')->unique();
+            $table->enum('type', ['personal', 'business']);
+            $table->string('currency')->default('NPR');
             $table->boolean('is_active')->default(true);
-            $table->softDeletes();
-            $table->timestamp('updated_at')->nullable();
-            $table->foreignId('updated_by_device_id')->nullable()->constrained('devices')->nullOnDelete();
+            $table->timestamps();
         });
     }
 

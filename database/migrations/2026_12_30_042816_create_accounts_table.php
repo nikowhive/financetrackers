@@ -9,13 +9,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('accounts', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('entity_id')->nullable()->constrained('entities')->cascadeOnDelete();
+            $table->id();
             $table->string('name');
-            $table->enum('type', ['bank', 'wallet', 'cash']);
-            $table->softDeletes();
-            $table->timestamp('updated_at')->nullable();
-            $table->foreignId('updated_by_device_id')->nullable()->constrained('devices')->nullOnDelete();
+            $table->enum('type', ['bank', 'wallet', 'cash', 'card']);
+            $table->string('account_number')->nullable();
+            $table->foreignId('owner_entity_id')->constrained('entities')->cascadeOnDelete();
+            $table->decimal('opening_balance', 15, 2)->default(0);
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
         });
     }
 
